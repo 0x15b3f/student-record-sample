@@ -85,6 +85,17 @@
     background:linear-gradient(90deg,transparent,var(--gold),transparent);
   }
   .page-sub{max-width:760px; margin:22px auto 0; color:var(--soft); font-size:1rem; font-weight:500; line-height:1.95}
+  .page-actions{display:flex; justify-content:center; margin-top:22px}
+  .print-button{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:0 22px;
+    border:1px solid rgba(241,210,122,.55); border-radius:var(--radius-full);
+    background:linear-gradient(140deg,var(--gold-300),var(--gold)); color:var(--navy-500);
+    font:800 .92rem var(--font); cursor:pointer; box-shadow:0 10px 26px rgba(201,163,78,.16);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .print-button:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(201,163,78,.25)}
+  .print-button:focus-visible{outline:3px solid var(--gold-300); outline-offset:3px}
+  .print-button svg{width:19px; height:19px; flex:0 0 auto}
 
   /* ---------- notice ---------- */
   .notice{
@@ -282,6 +293,7 @@
   @media print{
     body{background:#fff !important; color:#111; font-size:11px; line-height:1.55}
     .site-header{position:static; background:#fff; border-bottom:1px solid #ddd; box-shadow:none}
+    .page-actions{display:none !important}
     .site-header::before,.site-footer::before{display:none}
     .brand,.brand-mark,.foot-mark{background:#fff; border-color:#ddd; color:#111}
     .brand-title{color:#111}
@@ -357,6 +369,16 @@
       <h1>سجل طالب — نموذج بيانات</h1>
       <p class="page-sub">صفحة عرض مستقلة تُستخدم لتصميم واختبار واجهات أنظمة الطلاب. الحقول والترتيب نموذجية، والقيم مُختلقة لأغراض العرض فقط.</p>
     </section>
+
+    <div class="page-actions">
+      <button class="print-button" type="button" onclick="window.print()" aria-label="طباعة الصفحة أو حفظها كملف PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
+          <path d="M7 14h10v7H7zM17 11h.01"/>
+        </svg>
+        <span>طباعة / حفظ PDF</span>
+      </button>
+    </div>
 
     <div class="notice">
       <span class="dot" aria-hidden="true">!</span>
